@@ -1,0 +1,226 @@
+﻿<Window x:Class="AirlineApplication.ResultsDetailed"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AirlineApplication"
+        mc:Ignorable="d"
+        Title="ResultsDetailed" Height="700" Width="1100" 
+        WindowStartupLocation="CenterScreen"
+        Icon="/Images/DS2017_TP09_color.png">
+
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#000000"/>
+            <Setter Property="FontFamily" Value="{StaticResource TeXGyreAdventorFont}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="CheckBox" x:Key="CheckBoxStyle">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0 0 20 0"/>
+            <Setter Property="FontFamily" Value="{StaticResource TeXGyreAdventorFont}"/>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="WidthTextBlockStyle" BasedOn="{StaticResource TextBlockStyle}">
+            <Setter Property="Width" Value="330"/>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel LastChildFill="False" Grid.Row="0" Grid.ColumnSpan="3">
+                <Viewbox Margin="5" Stretch="Uniform" DockPanel.Dock="Left"
+                         Height="30" Width="70">
+                    <Image Source="/Images/DS2017_TP09_color.png"/>
+                </Viewbox>
+
+                <Button Content="Exit"
+                        Style="{StaticResource ButtonMenu}"
+                        DockPanel.Dock="Right"
+                        Click="ExitButton_Click"/>
+
+                <Button Content="Logout"
+                        Style="{StaticResource ButtonMenu}"
+                        DockPanel.Dock="Right"
+                        Click="LogoutButton_Click"/>
+
+                <Button Content="Back"
+                        Style="{StaticResource ButtonMenu}"
+                        DockPanel.Dock="Right"
+                        Click="BackButton_Click"/>
+            </DockPanel>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20">
+                <Label Content="Time period :" Style="{StaticResource LabelStyle}"/>
+                <ComboBox x:Name="TimePeriodComboBox" Style="{StaticResource ComboBoxStyle}" Width="150" SelectedIndex="0">
+                    <ComboBoxItem Content="All time"/>
+                    <ComboBoxItem Content="May 2017"/>
+                    <ComboBoxItem Content="June 2017"/>
+                    <ComboBoxItem Content="July 2017"/>
+                </ComboBox>
+            </StackPanel>
+
+            <Grid Grid.Row="2" Margin="335 0 20 0" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label x:Name="TotalLabel" Grid.Row="0" Grid.Column="0" Content="Rating" Background="#F0F0F0" BorderThickness="1" BorderBrush="Black"/>
+                <Label x:Name="GenderLabel" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Content="Gender" Background="#F0F0F0" BorderThickness="1" BorderBrush="Black"/>
+                <Label x:Name="AgeLabel" Grid.Row="0" Grid.Column="3" Grid.ColumnSpan="4" Content="Age" Background="#F0F0F0" BorderThickness="1" BorderBrush="Black"/>
+                <Label x:Name="CabinTypeLabel" Grid.Row="0" Grid.Column="7" Grid.ColumnSpan="3" Content="Cabin Type" Background="#F0F0F0" BorderThickness="1" BorderBrush="Black"/>
+                <Label x:Name="DestinationAirportLabel" Grid.Row="0" Grid.Column="10" Grid.ColumnSpan="5" Content="Destination Airport" Background="#F0F0F0" BorderThickness="1" BorderBrush="Black"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Content="Total" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="1" Content="Male" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="2" Content="Female" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="3" Content="18-24" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="4" Content="25-39" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="5" Content="40-59" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="6" Content="60+" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="7" Content="Economy" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="8" Content="Business" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="9" Content="First" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="10" Content="AUH" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="11" Content="BAH" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="12" Content="DOH" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="13" Content="RYU" BorderThickness="1" BorderBrush="Black"/>
+                <Label Grid.Row="1" Grid.Column="14" Content="CAI" BorderThickness="1" BorderBrush="Black"/>
+            </Grid>
+
+            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="20 10">
+                <TextBlock Text="Please rate our aircraft flown on AMONIC Airlines" Style="{StaticResource WidthTextBlockStyle}"/>
+            </StackPanel>
+
+            <Border Grid.Row="4" Margin="20 0 20 0" BorderBrush="Black" BorderThickness="1">
+                <local:ResultsUserControl x:Name="Q1UserControl"/>
+            </Border>
+
+            <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="20 10">
+                <TextBlock Text="How would you rate our flight attendants" Style="{StaticResource WidthTextBlockStyle}"/>
+            </StackPanel>
+
+            <Border Grid.Row="6" Margin="20 0 20 0" BorderBrush="Black" BorderThickness="1">
+                <local:ResultsUserControl x:Name="Q2UserControl"/>
+            </Border>
+
+            <StackPanel Grid.Row="7" Orientation="Horizontal" Margin="20 10">
+                <TextBlock Text="How would you rate our inflight entertainment" Style="{StaticResource WidthTextBlockStyle}"/>
+            </StackPanel>
+
+            <Border Grid.Row="8" Margin="20 0 20 0" BorderBrush="Black" BorderThickness="1">
+                <local:ResultsUserControl x:Name="Q3UserControl"/>
+            </Border>
+
+            <StackPanel Grid.Row="9" Orientation="Horizontal" Margin="20 10">
+                <TextBlock Text="Please rate ticket price for the trip you are taking" Style="{StaticResource WidthTextBlockStyle}"/>
+            </StackPanel>
+
+            <Border Grid.Row="10" Margin="20 0 20 0" BorderBrush="Black" BorderThickness="1">
+                <local:ResultsUserControl x:Name="Q4UserControl"/>
+            </Border>
+
+            <StackPanel Grid.Row="11" Orientation="Horizontal" HorizontalAlignment="Center" Margin="20">
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <Rectangle Width="15" Height="15" Fill="#7A8B48"/>
+                    <Label Content="Outstanding (1)" Style="{StaticResource LabelStyle}" Margin="5,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <Rectangle Width="15" Height="15" Fill="#C5D39D"/>
+                    <Label Content="Very Good (2)" Style="{StaticResource LabelStyle}" Margin="5,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <Rectangle Width="15" Height="15" Fill="#D9DFC3"/>
+                    <Label Content="Good (3)" Style="{StaticResource LabelStyle}" Margin="5,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <Rectangle Width="15" Height="15" Fill="#E4B9BC"/>
+                    <Label Content="Adequate (4)" Style="{StaticResource LabelStyle}" Margin="5,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <Rectangle Width="15" Height="15" Fill="#E1C1C2"/>
+                    <Label Content="Needs Improvement (5)" Style="{StaticResource LabelStyle}" Margin="5,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <Rectangle Width="15" Height="15" Fill="#E56503"/>
+                    <Label Content="Poor (6)" Style="{StaticResource LabelStyle}" Margin="5,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <Rectangle Width="15" Height="15" Fill="#D8D8D8"/>
+                    <Label Content="Don't know (7)" Style="{StaticResource LabelStyle}" Margin="5,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Row="12" Orientation="Horizontal" HorizontalAlignment="Center" Margin="20">
+                <StackPanel Orientation="Horizontal" Margin="0 0 50 0">
+                    <CheckBox x:Name="GenderCheckBox" Content="Gender" Style="{StaticResource CheckBoxStyle}" IsChecked="True"/>
+                    <ComboBox x:Name="GenderComboBox" SelectedIndex="0" Style="{StaticResource ComboBoxStyle}" Width="120" IsEnabled="True">
+                        <ComboBoxItem Content="All genders"/>
+                        <ComboBoxItem Content="Male"/>
+                        <ComboBoxItem Content="Female"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <CheckBox x:Name="AgeCheckBox" Content="Age" Style="{StaticResource CheckBoxStyle}" IsChecked="True"/>
+                    <ComboBox x:Name="AgeComboBox" SelectedIndex="0" Style="{StaticResource ComboBoxStyle}" Width="120" IsEnabled="True">
+                        <ComboBoxItem Content="All ages"/>
+                        <ComboBoxItem Content="18-24"/>
+                        <ComboBoxItem Content="25-39"/>
+                        <ComboBoxItem Content="40-59"/>
+                        <ComboBoxItem Content="60+"/>
+                    </ComboBox>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+    </ScrollViewer>
+</Window>

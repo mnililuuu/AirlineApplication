@@ -1,0 +1,137 @@
+﻿<Window x:Class="AirlineApplication.PurchaseAmenities"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AirlineApplication"
+        mc:Ignorable="d"
+        Title="PurchaseAmenities" Height="700" Width="700" MaxHeight="710" MaxWidth="710" MinHeight="690" MinWidth="690"
+        Icon="/Images/DS2017_TP09_color.png"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style TargetType="StackPanel" x:Key="StackPanelStyle">
+            <Setter Property="Orientation" Value="Horizontal"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="20 5"/>
+        </Style>
+
+        <Style TargetType="StackPanel" x:Key="AmenitiesListStackPanelStyle" BasedOn="{StaticResource StackPanelStyle}">
+            <Setter Property="Margin" Value="0 0 10 0"/>
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel LastChildFill="False" Grid.Row="0" Grid.ColumnSpan="2">
+            <Viewbox Margin="5" Stretch="Uniform" DockPanel.Dock="Left"
+                     Height="30" Width="70">
+                <Image Source="/Images/DS2017_TP09_color.png"/>
+            </Viewbox>
+
+            <Button Content="Exit"
+                    Style="{StaticResource ButtonMenu}"
+                    DockPanel.Dock="Right"
+                    Click="ExitButton_Click"/>
+
+            <Button Content="Logout"
+                    Style="{StaticResource ButtonMenu}"
+                    DockPanel.Dock="Right"
+                    Click="LogoutButton_Click"/>
+
+            <Button Content="Back"
+                    Style="{StaticResource ButtonMenu}"
+                    DockPanel.Dock="Right"
+                    Click="BackButton_Click"/>
+        </DockPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" 
+                    Style="{StaticResource StackPanelStyle}"
+                    Margin="20 10">
+            <Label Content="Booking reference:" Style="{StaticResource LabelStyle}"/>
+            <TextBox x:Name="BookingReferenceTextBox" Text="[xxxxxx]" Style="{StaticResource TextBoxStyle}" Width="150"/>
+        </StackPanel>
+
+        <Button Grid.Row="1" Grid.Column="1" Content="OK" Style="{StaticResource ButtonStyle}" HorizontalAlignment="Left" Click="OkButton_Click"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Flight list" Style="{StaticResource TextBlockStyle}" Margin="20 10 0 5"/>
+
+        <Border Grid.Row="3" Grid.ColumnSpan="2" Style="{StaticResource GroupBorderStyle}">
+            <UniformGrid Rows="1" Columns="3">
+                <Label Content="Choose your flight:" Style="{StaticResource LabelStyle}"/>
+                <ComboBox x:Name="FlightComboBox" Style="{StaticResource ComboBoxStyle}" SelectedIndex="0" Width="200"/>
+                <Button Style="{StaticResource ButtonStyle}" Content="Show Amenities" HorizontalAlignment="Right" Margin="0" Click="ShowAmenitiesButton_Click"/>
+            </UniformGrid>
+        </Border>
+
+        <StackPanel Grid.Row="4" Grid.Column="0" Style="{StaticResource StackPanelStyle}">
+            <Label Content="Full name:" Style="{StaticResource LabelStyle}" Margin="0 0 65 0"/>
+            <TextBox x:Name="NameTextBox" Text="[xxxx xxxxxx]" Style="{StaticResource TextBoxStyle}" Width="150"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Grid.Column="1" Style="{StaticResource StackPanelStyle}">
+            <Label Content="Passport number:" Style="{StaticResource LabelStyle}"/>
+            <TextBox x:Name="PassportTextBox" Text="[xxxx xxxxxx]" Style="{StaticResource TextBoxStyle}" Width="160"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Grid.Column="0" Style="{StaticResource StackPanelStyle}">
+            <Label Content="Your cabin class is:" Style="{StaticResource LabelStyle}"/>
+            <TextBox x:Name="FlightClassTextBox" Text="[xxxx]" Style="{StaticResource TextBoxStyle}" Width="150"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="AMONIC Airlines Amenities" Style="{StaticResource TextBlockStyle}" Margin="20 10 0 5"/>
+
+        <Border Grid.Row="7" Grid.ColumnSpan="2" Style="{StaticResource GroupBorderStyle}">
+            <UniformGrid Rows="6" Columns="2" x:Name="Amenities">
+                
+            </UniformGrid>
+        </Border>
+
+        <StackPanel Grid.Row="8" Grid.Column="0" 
+                    Style="{StaticResource StackPanelStyle}"
+                    Orientation="Vertical"
+                    Margin="20 0 0 20">
+            <StackPanel Style="{StaticResource AmenitiesListStackPanelStyle}">
+                <Label Content="Items selected:" Style="{StaticResource LabelStyle}"/>
+                <TextBlock x:Name="ItemsAmountTextBlock" Text="[$xx]" Style="{StaticResource TextBlockStyle}"/>
+            </StackPanel>
+
+            <StackPanel Style="{StaticResource AmenitiesListStackPanelStyle}">
+                <Label Content="Duties and taxes:" Style="{StaticResource LabelStyle}"/>
+                <TextBlock x:Name="DutiesTaxesTextBlock" Text="[$xx]" Style="{StaticResource TextBlockStyle}"/>
+            </StackPanel>
+
+            <StackPanel Style="{StaticResource AmenitiesListStackPanelStyle}">
+                <Label Content="Total payable:" Style="{StaticResource LabelStyle}"/>
+                <TextBlock x:Name="TotalAmountTextBlock" Text="[$xx]" Style="{StaticResource TextBlockStyle}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="8" Grid.Column="1" 
+                    Style="{StaticResource StackPanelStyle}"
+                    Orientation="Vertical"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0 0 20 20">
+
+            <Button Grid.Row="8" Grid.Column="1" Content="Save and Confirm" Style="{StaticResource ButtonStyle}" Margin="0 0 0 10" Click="SaveAndConfirmButton_Click"/>
+            <Button Grid.Row="8" Grid.Column="1" Content="Cancel" Style="{StaticResource ButtonStyle}" Background="#FFFD4848" Margin="0" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

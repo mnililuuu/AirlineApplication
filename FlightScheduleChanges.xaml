@@ -1,0 +1,73 @@
+﻿<Window x:Class="AirlineApplication.FlightScheduleChanges"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AirlineApplication"
+        mc:Ignorable="d"
+        Title="FlightScheduleChanges" Height="420" Width="500" MaxHeight="430" MaxWidth="510" MinHeight="410" MinWidth="490"
+        Icon="/Images/DS2017_TP09_color.png"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel LastChildFill="False" Grid.Row="0">
+            <Viewbox Margin="5" Stretch="Uniform" DockPanel.Dock="Left"
+                     Height="30" Width="70">
+                <Image Source="/Images/DS2017_TP09_color.png"/>
+            </Viewbox>
+
+            <Button Content="Exit"
+                    Style="{StaticResource ButtonMenu}"
+                    DockPanel.Dock="Right"
+                    Click="ExitButton_Click"/>
+
+            <Button Content="Logout"
+                    Style="{StaticResource ButtonMenu}"
+                    DockPanel.Dock="Right"
+                    Click="LogoutButton_Click"/>
+
+            <Button Content="Back"
+                    Style="{StaticResource ButtonMenu}"
+                    DockPanel.Dock="Right"
+                    Click="BackButton_Click"/>
+        </DockPanel>
+
+        <TextBlock Grid.Row="1" Text="Please, select the text file with the changes" Style="{StaticResource TextBlockStyle}"
+                   FontWeight="Regular" Margin="20"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="20 0 0 20">
+            <TextBox x:Name="TextFileTextBox" Style="{StaticResource TextBoxStyle}" Width="150" Margin="0 0 15 0"/>
+            <Button Content="Add file" Style="{StaticResource ButtonStyle}" Margin="0 0 15 0" Click="AddFileButton_Click"/>
+            <Button Content="Import" Style="{StaticResource ButtonStyle}" Margin="0" Click="ImportButton_Click"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="3" Text="Results" Style="{StaticResource TextBlockStyle}" Margin="20 5"/>
+
+        <Border Grid.Row="4" Style="{StaticResource GroupBorderStyle}">
+            <UniformGrid Rows="3" Columns="1" Margin="10">
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Successful Changes Applied:" Style="{StaticResource LabelStyle}" Margin="0 0 70 0"/>
+                    <TextBlock x:Name="ChangesTextBlock" Text="[xxxx]" Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Duplicate Records Discarded:" Style="{StaticResource LabelStyle}" Margin="0 0 65 0"/>
+                    <TextBlock x:Name="DuolicateRecordsTextBlock" Text="[xxxx]" Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Record with missing flieds discarded:" Style="{StaticResource LabelStyle}" Margin="0 0 30 0"/>
+                    <TextBlock x:Name="MissingRecordsTextBlock" Text="[xxxx]" Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+            </UniformGrid>
+        </Border>
+    </Grid>
+</Window>

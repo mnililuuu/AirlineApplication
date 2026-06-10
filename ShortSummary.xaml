@@ -1,0 +1,195 @@
+﻿<Window x:Class="AirlineApplication.ShortSummary"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AirlineApplication"
+        mc:Ignorable="d"
+        Title="ShortSummary" Height="800" Width="700" MaxHeight="810" MaxWidth="710" MinHeight="790" MinWidth="690"
+        Icon="/Images/DS2017_TP09_color.png"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock" x:Key="SummaryTextBlockStyle" BasedOn="{StaticResource TextBlockStyle}">
+            <Setter Property="FontWeight" Value="Regular"/>
+            <Setter Property="Margin" Value="10 0 0 5"/>
+        </Style>
+
+        <Style TargetType="StackPanel" x:Key="VerticalStackPanelStyle">
+            <Setter Property="Orientation" Value="Vertical"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <Style TargetType="StackPanel" x:Key="HorizontalStackPanelStyle">
+            <Setter Property="Orientation" Value="Horizontal"/>
+            <Setter Property="Margin" Value="0 0 0 5"/>
+        </Style>
+
+        <Style TargetType="Border" x:Key="MarginGroupBorderStyle" BasedOn="{StaticResource GroupBorderStyle}">
+            <Setter Property="Margin" Value="10 0 0 10"/>
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Viewbox Grid.Row="0" Stretch="Uniform" Margin="20">
+            <Image Source="/Images/DS2017_TP09_color.png" Height="30" Width="200"/>
+        </Viewbox>
+
+        <TextBlock Grid.Row="1" Style="{StaticResource TextBlockStyle}" Margin="20 5"
+                   Text="In the last 30 days..."/>
+
+        <Border Grid.Row="2" Style="{StaticResource GroupBorderStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0"  Text="Flight" Style="{StaticResource SummaryTextBlockStyle}"/>
+
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource MarginGroupBorderStyle}">
+                    <StackPanel Style="{StaticResource VerticalStackPanelStyle}">
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="Number confirmed :" Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="FlightConfirmedTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="Number cancelled :" Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="FlightCancelledTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="Number cancelled :" Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="FlightTimeTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="Top Customers (Number of purchases)" Style="{StaticResource SummaryTextBlockStyle}"/>
+
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource MarginGroupBorderStyle}">
+                    <StackPanel Style="{StaticResource VerticalStackPanelStyle}">
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="1." Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="FirstCustomerTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="2." Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="SecondCustomerTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="3." Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="ThirdCustomerTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Number of passengers flying" Style="{StaticResource SummaryTextBlockStyle}"/>
+
+                <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource MarginGroupBorderStyle}">
+                    <StackPanel Style="{StaticResource VerticalStackPanelStyle}">
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="Busiest day :" Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="BusyDayTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="Most quiet day :" Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="QuietDayTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="Top AMONIC Airlines Offices (Revenue)" Style="{StaticResource SummaryTextBlockStyle}"/>
+
+                <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource MarginGroupBorderStyle}">
+                    <StackPanel Style="{StaticResource VerticalStackPanelStyle}">
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="1." Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="FirstOfficeTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="2." Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="SecondOfficeTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                            <Label Content="3." Style="{StaticResource LabelStyle}"/>
+                            <TextBlock x:Name="ThirdOfficeTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="3" Style="{StaticResource TextBlockStyle}" Margin="20 5"
+                   Text="Revenue from ticket sales"/>
+
+        <Border Grid.Row="4"  Style="{StaticResource GroupBorderStyle}">
+            <UniformGrid Rows="1" Columns="3">
+                <StackPanel Orientation="Horizontal" >
+                    <Label Content="Yesterday:" Style="{StaticResource LabelStyle}"/>
+                    <TextBlock x:Name="RevenueOneTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Label Content="Two days ago:" Style="{StaticResource LabelStyle}"/>
+                    <TextBlock x:Name="RevenueTwoTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Label Content="Three days ago:" Style="{StaticResource LabelStyle}"/>
+                    <TextBlock x:Name="RevenueThreeTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+            </UniformGrid>
+        </Border>
+
+        <TextBlock Grid.Row="5" Style="{StaticResource TextBlockStyle}" Margin="20 5"
+                   Text="Weekly report of percentage of empty seats"/>
+
+        <Border Grid.Row="6"  Style="{StaticResource GroupBorderStyle}">
+            <UniformGrid Rows="1" Columns="3">
+                <StackPanel Orientation="Horizontal" >
+                    <Label Content="This week:" Style="{StaticResource LabelStyle}"/>
+                    <TextBlock x:Name="ReportOneTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Label Content="Last week:" Style="{StaticResource LabelStyle}"/>
+                    <TextBlock x:Name="ReportTwoTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Label Content="Two weeks ago:" Style="{StaticResource LabelStyle}"/>
+                    <TextBlock x:Name="ReportThreeTextBlock" Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+            </UniformGrid>
+        </Border>
+
+        <TextBlock Grid.Row="7" x:Name="ReportSecondsTextBlock" Style="{StaticResource TextBlockStyle}" FontWeight="Regular" Margin="20 0"/>
+
+        <Button Grid.Row="7" Content="Back" Style="{StaticResource ButtonStyle}" HorizontalAlignment="Right" Margin="0 0 20 0" Click="BackButton_Click"/>
+    </Grid>
+</Window>

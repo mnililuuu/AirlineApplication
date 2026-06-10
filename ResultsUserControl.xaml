@@ -1,0 +1,198 @@
+﻿<UserControl x:Class="AirlineApplication.ResultsUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:AirlineApplication"
+             mc:Ignorable="d" 
+             d:DesignHeight="205" d:DesignWidth="900">
+
+    <UserControl.Resources>
+        <Style TargetType="Label">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#000000"/>
+            <Setter Property="FontFamily" Value="{StaticResource TeXGyreAdventorFont}"/>
+            <Setter Property="Foreground" Value="#000000"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10 0"/>
+        </Style>
+    </UserControl.Resources>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="315"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+            <Label Grid.Row="0" Grid.Column="0" Content="Outstanding" HorizontalContentAlignment="Right"/>
+
+            <Label x:Name="OutstandingTotalLabel" Grid.Row="0" Grid.Column="1"/>
+            <Label x:Name="OutstandingMaleLabel" Grid.Row="0" Grid.Column="2" />
+            <Label x:Name="OutstandingFemaleLabel" Grid.Row="0" Grid.Column="3" />
+
+            <Label x:Name="OutstandingOneAgeLabel" Grid.Row="0" Grid.Column="4" />
+            <Label x:Name="OutstandingTwoAgeLabel" Grid.Row="0" Grid.Column="5" />
+            <Label x:Name="OutstandingThreeAgeLabel" Grid.Row="0" Grid.Column="6" />
+            <Label x:Name="OutstandingFourAgeLabel" Grid.Row="0" Grid.Column="7" />
+
+            <Label x:Name="OutstandingEconomyLabel" Grid.Row="0" Grid.Column="8" />
+            <Label x:Name="OutstandingBusinessLabel" Grid.Row="0" Grid.Column="9" />
+            <Label x:Name="OutstandingFirstLabel" Grid.Row="0" Grid.Column="10" />
+
+            <Label x:Name="OutstandingAUHLabel" Grid.Row="0" Grid.Column="11" />
+            <Label x:Name="OutstandingBAHLabel" Grid.Row="0" Grid.Column="12" />
+            <Label x:Name="OutstandingDOHLabel" Grid.Row="0" Grid.Column="13" />
+            <Label x:Name="OutstandingRYULabel" Grid.Row="0" Grid.Column="14" />
+            <Label x:Name="OutstandingCAILabel" Grid.Row="0" Grid.Column="15" />
+
+        <Label Grid.Row="1" Grid.Column="0" Content="Very Good" HorizontalContentAlignment="Right"/>
+
+            <Label x:Name="VeryGoodTotalLabel" Grid.Row="1" Grid.Column="1" />
+            <Label x:Name="VeryGoodMaleLabel" Grid.Row="1" Grid.Column="2"/>
+            <Label x:Name="VeryGoodFemaleLabel" Grid.Row="1" Grid.Column="3" />
+
+            <Label x:Name="VeryGoodOneAgeLabel" Grid.Row="1" Grid.Column="4" />
+            <Label x:Name="VeryGoodTwoAgeLabel" Grid.Row="1" Grid.Column="5" />
+            <Label x:Name="VeryGoodThreeAgeLabel" Grid.Row="1" Grid.Column="6"/>
+            <Label x:Name="VeryGoodFourAgeLabel" Grid.Row="1" Grid.Column="7"/>
+
+            <Label x:Name="VeryGoodEconomyLabel" Grid.Row="1" Grid.Column="8" />
+            <Label x:Name="VeryGoodBusinessLabel" Grid.Row="1" Grid.Column="9"/>
+            <Label x:Name="VeryGoodFirstLabel" Grid.Row="1" Grid.Column="10"/>
+
+            <Label x:Name="VeryGoodAUHLabel" Grid.Row="1" Grid.Column="11" />
+            <Label x:Name="VeryGoodBAHLabel" Grid.Row="1" Grid.Column="12" />
+            <Label x:Name="VeryGoodDOHLabel" Grid.Row="1" Grid.Column="13" />
+            <Label x:Name="VeryGoodRYULabel" Grid.Row="1" Grid.Column="14" />
+            <Label x:Name="VeryGoodCAILabel" Grid.Row="1" Grid.Column="15" />
+
+        <Label Grid.Row="2" Grid.Column="0" Content="Good" HorizontalContentAlignment="Right"/>
+
+            <Label x:Name="GoodTotalLabel" Grid.Row="2" Grid.Column="1"/>
+            <Label x:Name="GoodMaleLabel" Grid.Row="2" Grid.Column="2"/>
+            <Label x:Name="GoodFemaleLabel" Grid.Row="2" Grid.Column="3"/>
+
+            <Label x:Name="GoodOneAgeLabel" Grid.Row="2" Grid.Column="4"/>
+            <Label x:Name="GoodTwoAgeLabel" Grid.Row="2" Grid.Column="5"/>
+            <Label x:Name="GoodThreeAgeLabel" Grid.Row="2" Grid.Column="6"/>
+            <Label x:Name="GoodFourAgeLabel" Grid.Row="2" Grid.Column="7"/>
+
+            <Label x:Name="GoodEconomyLabel" Grid.Row="2" Grid.Column="8"/>
+            <Label x:Name="GoodBusinessLabel" Grid.Row="2" Grid.Column="9"/>
+            <Label x:Name="GoodFirstLabel" Grid.Row="2" Grid.Column="10"/>
+
+            <Label x:Name="GoodAUHLabel" Grid.Row="2" Grid.Column="11"/>
+            <Label x:Name="GoodBAHLabel" Grid.Row="2" Grid.Column="12"/>
+            <Label x:Name="GoodDOHLabel" Grid.Row="2" Grid.Column="13"/>
+            <Label x:Name="GoodRYULabel" Grid.Row="2" Grid.Column="14"/>
+            <Label x:Name="GoodCAILabel" Grid.Row="2" Grid.Column="15"/>
+
+        <Label Grid.Row="3" Grid.Column="0" Content="Adequate" HorizontalContentAlignment="Right"/>
+
+            <Label x:Name="AdequateTotalLabel" Grid.Row="3" Grid.Column="1"/>
+            <Label x:Name="AdequateMaleLabel" Grid.Row="3" Grid.Column="2" />
+            <Label x:Name="AdequateFemaleLabel" Grid.Row="3" Grid.Column="3"/>
+
+            <Label x:Name="AdequateOneAgeLabel" Grid.Row="3" Grid.Column="4"/>
+            <Label x:Name="AdequateTwoAgeLabel" Grid.Row="3" Grid.Column="5"/>
+            <Label x:Name="AdequateThreeAgeLabel" Grid.Row="3" Grid.Column="6" />
+            <Label x:Name="AdequateFourAgeLabel" Grid.Row="3" Grid.Column="7"/>
+
+            <Label x:Name="AdequateEconomyLabel" Grid.Row="3" Grid.Column="8" />
+            <Label x:Name="AdequateBusinessLabel" Grid.Row="3" Grid.Column="9" />
+            <Label x:Name="AdequateFirstLabel" Grid.Row="3" Grid.Column="10"/>
+
+            <Label x:Name="AdequateAUHLabel" Grid.Row="3" Grid.Column="11" />
+            <Label x:Name="AdequateBAHLabel" Grid.Row="3" Grid.Column="12" />
+            <Label x:Name="AdequateDOHLabel" Grid.Row="3" Grid.Column="13" />
+            <Label x:Name="AdequateRYULabel" Grid.Row="3" Grid.Column="14"/>
+            <Label x:Name="AdequateCAILabel" Grid.Row="3" Grid.Column="15"/>
+
+        <Label Grid.Row="4" Grid.Column="0" Content="Needs Improvement" HorizontalContentAlignment="Right"/>
+
+            <Label x:Name="ImprovementTotalLabel" Grid.Row="4" Grid.Column="1" />
+            <Label x:Name="ImprovementMaleLabel" Grid.Row="4" Grid.Column="2" />
+            <Label x:Name="ImprovementFemaleLabel" Grid.Row="4" Grid.Column="3"/>
+
+            <Label x:Name="ImprovementOneAgeLabel" Grid.Row="4" Grid.Column="4"/>
+            <Label x:Name="ImprovementTwoAgeLabel" Grid.Row="4" Grid.Column="5"/>
+            <Label x:Name="ImprovementThreeAgeLabel" Grid.Row="4" Grid.Column="6"/>
+            <Label x:Name="ImprovementFourAgeLabel" Grid.Row="4" Grid.Column="7"/>
+
+            <Label x:Name="ImprovementEconomyLabel" Grid.Row="4" Grid.Column="8"/>
+            <Label x:Name="ImprovementBusinessLabel" Grid.Row="4" Grid.Column="9"/>
+            <Label x:Name="ImprovementFirstLabel" Grid.Row="4" Grid.Column="10"/>
+
+            <Label x:Name="ImprovementAUHLabel" Grid.Row="4" Grid.Column="11"/>
+            <Label x:Name="ImprovementBAHLabel" Grid.Row="4" Grid.Column="12"/>
+            <Label x:Name="ImprovementDOHLabel" Grid.Row="4" Grid.Column="13"/>
+            <Label x:Name="ImprovementRYULabel" Grid.Row="4" Grid.Column="14"/>
+            <Label x:Name="ImprovementCAILabel" Grid.Row="4" Grid.Column="15"/>
+
+        <Label Grid.Row="5" Grid.Column="0" Content="Poor" HorizontalContentAlignment="Right"/>
+
+            <Label x:Name="PoorTotalLabel" Grid.Row="5" Grid.Column="1"/>
+            <Label x:Name="PoorMaleLabel" Grid.Row="5" Grid.Column="2"/>
+            <Label x:Name="PoorFemaleLabel" Grid.Row="5" Grid.Column="3"/>
+
+            <Label x:Name="PoorOneAgeLabel" Grid.Row="5" Grid.Column="4"/>
+            <Label x:Name="PoorTwoAgeLabel" Grid.Row="5" Grid.Column="5" />
+            <Label x:Name="PoorThreeAgeLabel" Grid.Row="5" Grid.Column="6" />
+            <Label x:Name="PoorFourAgeLabel" Grid.Row="5" Grid.Column="7"/>
+
+            <Label x:Name="PoorEconomyLabel" Grid.Row="5" Grid.Column="8"/>
+            <Label x:Name="PoorBusinessLabel" Grid.Row="5" Grid.Column="9"/>
+            <Label x:Name="PoorFirstLabel" Grid.Row="5" Grid.Column="10" />
+
+            <Label x:Name="PoorAUHLabel" Grid.Row="5" Grid.Column="11" />
+            <Label x:Name="PoorBAHLabel" Grid.Row="5" Grid.Column="12"/>
+            <Label x:Name="PoorDOHLabel" Grid.Row="5" Grid.Column="13"/>
+            <Label x:Name="PoorRYULabel" Grid.Row="5" Grid.Column="14"/>
+            <Label x:Name="PoorCAILabel" Grid.Row="5" Grid.Column="15" />
+
+        <Label Grid.Row="6" Grid.Column="0" Content="Don't know" HorizontalContentAlignment="Right"/>
+
+            <Label x:Name="DontKnowTotalLabel" Grid.Row="6" Grid.Column="1"/>
+            <Label x:Name="DontKnowMaleLabel" Grid.Row="6" Grid.Column="2"/>
+            <Label x:Name="DontKnowFemaleLabel" Grid.Row="6" Grid.Column="3"/>
+
+            <Label x:Name="DontKnowOneAgeLabel" Grid.Row="6" Grid.Column="4"/>
+            <Label x:Name="DontKnowTwoAgeLabel" Grid.Row="6" Grid.Column="5"/>
+            <Label x:Name="DontKnowThreeAgeLabel" Grid.Row="6" Grid.Column="6"/>
+            <Label x:Name="DontKnowFourAgeLabel" Grid.Row="6" Grid.Column="7"/>
+
+            <Label x:Name="DontKnowEconomyLabel" Grid.Row="6" Grid.Column="8"/>
+            <Label x:Name="DontKnowBusinessLabel" Grid.Row="6" Grid.Column="9"/>
+            <Label x:Name="DontKnowFirstLabel" Grid.Row="6" Grid.Column="10"/>
+
+            <Label x:Name="DontKnowAUHLabel" Grid.Row="6" Grid.Column="11"/>
+            <Label x:Name="DontKnowBAHLabel" Grid.Row="6" Grid.Column="12"/>
+            <Label x:Name="DontKnowDOHLabel" Grid.Row="6" Grid.Column="13" />
+            <Label x:Name="DontKnowRYULabel" Grid.Row="6" Grid.Column="14"/>
+            <Label x:Name="DontKnowCAILabel" Grid.Row="6" Grid.Column="15"/>
+    </Grid>
+</UserControl>
